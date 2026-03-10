@@ -1,65 +1,80 @@
-import Image from "next/image";
+import { ArchitectureFlow } from "@/components/ArchitectureFlow";
+import { BuildHistory } from "@/components/BuildHistory";
+import { FactoryStatus } from "@/components/FactoryStatus";
+import { CostTracker } from "@/components/CostTracker";
+import { TokenSparklines } from "@/components/TokenSparklines";
+import { Factory } from "lucide-react";
 
-export default function Home() {
+export default function Page() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main style={{ minHeight: "100vh", background: "var(--bg)" }}>
+      <header style={{
+        borderBottom: "1px solid var(--border)",
+        padding: "0 40px",
+        height: 56,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        background: "rgba(255,255,255,0.85)",
+        backdropFilter: "blur(8px)",
+        position: "sticky",
+        top: 0,
+        zIndex: 50,
+      }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <div style={{
+            width: 28, height: 28, borderRadius: 7,
+            background: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center"
+          }}>
+            <Factory size={14} color="#fff" />
+          </div>
+          <span style={{ fontWeight: 700, fontSize: 15, letterSpacing: "-0.02em" }}>Agent Factory</span>
+          <span style={{
+            background: "var(--accent-dim)", color: "var(--accent)",
+            border: "1px solid var(--accent-border)", borderRadius: 4,
+            padding: "1px 7px", fontSize: 11, fontWeight: 600, letterSpacing: "0.05em"
+          }}>v2</span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          <div style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--accent)" }} />
+          <span style={{ fontSize: 12, color: "var(--muted)" }}>Online</span>
         </div>
-      </main>
+      </header>
+
+      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "40px 40px 80px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 64 }}>
+          <section>
+            <SectionHeader n="01" title="Factory Status" />
+            <FactoryStatus />
+          </section>
+          <section>
+            <SectionHeader n="02" title="Architecture Flow" />
+            <ArchitectureFlow />
+          </section>
+          <section>
+            <SectionHeader n="03" title="API Cost Tracker" />
+            <CostTracker />
+          </section>
+          <section>
+            <SectionHeader n="04" title="Token Usage" />
+            <TokenSparklines />
+          </section>
+          <section>
+            <SectionHeader n="05" title="Build History" />
+            <BuildHistory />
+          </section>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+function SectionHeader({ n, title }: { n: string; title: string }) {
+  return (
+    <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginBottom: 24 }}>
+      <span style={{ fontSize: 11, fontWeight: 700, color: "var(--accent)", letterSpacing: "0.1em", fontFamily: "var(--font-geist-mono), monospace" }}>{n}</span>
+      <h2 style={{ fontSize: 18, fontWeight: 700, letterSpacing: "-0.02em" }}>{title}</h2>
+      <div style={{ flex: 1, height: 1, background: "var(--border)", marginLeft: 8 }} />
     </div>
   );
 }
